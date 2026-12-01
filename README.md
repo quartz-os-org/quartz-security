@@ -34,6 +34,17 @@ corundum owns grant state and enforcement. If revoking access requires
 restarting an app to close a resource it already holds, both clients
 report that requirement.
 
-Status: design. No security parity has been verified.
+The first implemented policy check covers account administration and
+parental controls administration. quartz-core gets the caller UID from
+Linux socket credentials and asks corundum for a decision. The baseline
+policy permits UID 0 and denies ordinary callers. This query neither
+changes account data nor issues a reusable grant. Desktop authorization
+prompts and per-session grants remain pending.
+
+The running hostname is the first protected write exposed through
+libquartz. A root approval agent can approve it for one process. corundum
+binds approval to the process and its UID, keeps a pidfd to detect exit,
+and expires it after 60 seconds. quartz-core consumes the approval when
+attempting the validated write. This grant is scoped to hostname changes.
 
 [quartz project index](https://github.com/quartz-os-org/quartz)
