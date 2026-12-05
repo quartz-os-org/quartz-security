@@ -138,3 +138,7 @@ and expires it after 60 seconds. quartz-core consumes the approval when
 attempting the validated write. This grant is scoped to hostname changes.
 
 [quartz project index](https://github.com/quartz-os-org/quartz)
+
+## License
+
+Original quartz code and documentation in this repository are available under the [MIT License](LICENSE). Third-party material and upstream-derived patches remain subject to their applicable licenses and notices.
